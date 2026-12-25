@@ -106,7 +106,9 @@ p{margin:0}
 .btn--block{width:100%}
 
 /* ---------- Placeholder de imagem ---------- */
-.ph{
+/* :where() deixa a especificidade em zero: o CSS de cada página (ex.: .banner__bg
+   com position:absolute) sempre vence, não importa a ordem de carregamento. */
+:where(.ph){
   position:relative;overflow:hidden;
   background:
     repeating-linear-gradient(135deg,
@@ -328,6 +330,7 @@ p{margin:0}
 }
 @media (max-width:860px){
   .nav{display:none}
+  .hdr__tools{margin-left:auto}
   .burger{display:grid}
   .brand img{height:50px}
 }
